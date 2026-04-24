@@ -36,7 +36,13 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Course>> create(@RequestBody Course course) {
+    public ResponseEntity<ApiResponse<Course>> save(@RequestBody Course course) {
         return ResponseEntity.ok(ApiResponse.success("Success", courseService.save(course)));
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<ApiResponse<Course>> delete(@PathVariable Long id) {
+        courseService.deleteById(id);
+        return ResponseEntity.ok().build();
     }
 }
