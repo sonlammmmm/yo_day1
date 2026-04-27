@@ -4,12 +4,18 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import yoot.day1.common.enums.TeacherRole;
 import yoot.day1.domain.AuditableEntity;
 
+@Builder
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Teachers extends AuditableEntity {
 
     @Column(length = 20, nullable = false, unique = true)
@@ -26,7 +32,8 @@ public class Teachers extends AuditableEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TeacherRole teacherRole;
+    @Builder.Default
+    private TeacherRole teacherRole = TeacherRole.TEACHER;
 
     @Column(length = 255)
     private String cccdImageUrl;
